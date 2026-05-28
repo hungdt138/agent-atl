@@ -75,11 +75,6 @@ JVM_SUPPORT_RECOMMENDED_ARGS="-javaagent:/data/atlassian/shared/atlassian-agent-
 * Khi bạn chạy thử lệnh `java -jar /path/to/atlassian-agent.jar`, bạn sẽ thấy hướng dẫn về các tham số của KeyGen.
 * Vui lòng đọc kỹ tác dụng của từng tham số, đặc biệt là phạm vi giá trị của tham số `-p`.
 * Trong quá trình cài đặt dịch vụ Atlassian, bạn sẽ thấy một mã Server ID có dạng như: `AAAA-BBBB-CCCC-DDDD`, hãy ghi lại mã này.
-* **Lệnh tạo key mẫu (ví dụ tạo key cho Confluence chế độ Data Center):**
-  ```bash
-  java -jar /path/to/atlassian-agent.jar -d -p conf -m test@test.com -n test -o test -s AAAA-BBBB-CCCC-DDDD
-  ```
-  *(Giải thích: `-d` chọn chế độ Data Center, `-p conf` chọn sản phẩm Confluence, `-m` email đăng ký, `-n` tên người dùng, `-o` tên tổ chức, `-s` mã Server ID của bạn)*
 * Chạy KeyGen với các tham số chính xác sẽ hiển thị mã kích hoạt đã được tính toán trong Terminal.
 * Sao chép mã kích hoạt đó và dán vào trang kích hoạt của dịch vụ bạn muốn sử dụng.
 
@@ -87,10 +82,8 @@ JVM_SUPPORT_RECOMMENDED_ARGS="-javaagent:/data/atlassian/shared/atlassian-agent-
 * Dự án này chỉ phục vụ cho mục đích học tập và nghiên cứu cá nhân, nghiêm cấm sử dụng cho mục đích thương mại!
 * Đối với mục đích thương mại, vui lòng mua bản quyền chính thức từ [Atlassian](https://www.atlassian.com), xin cảm ơn sự hợp tác của bạn!
 * Dự án này sử dụng giấy phép nguồn mở `GNU General Public License v3.0`!
-* Không được phép chê bai mã nguồn của tôi viết tệ, đối với tôi `PHP` mới là ngôn ngữ tốt nhất thế giới (không phục thì tranh luận nha).
+* Không được phép chê bai mã nguồn của tôi viết tệ, đối với tôi `PHP` là ngôn ngữ tệ nhất thế giới (không phục thì tranh luận nha).
 
 ### Giao lưu & Liên hệ
 * Mở một issue mới trong dự án này.
 * Chào mừng bạn cùng tham gia đóng góp và hoàn thiện dự án này, vui lòng gửi Pull Request (PR).
-* Bạn có thể tham gia nhóm QQ: 30347511 để giao lưu trực tuyến với tôi.
-* Truy cập trang web: [https://zhile.io](https://zhile.io) để lại lời nhắn cho tôi.
