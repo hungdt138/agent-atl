@@ -48,9 +48,9 @@ public class Usage {
 
     public static void main(String[] args) {
         String usage = "\n====================================================\n" +
-                "=======        Atlassian Crack Agent         =======\n" +
-                "=======           https://zhile.io           =======\n" +
-                "=======          QQ Group: 30347511          =======\n" +
+                "=======        Atlassian Agent         =======\n" +
+                "=======           aaaaaaaaaaaaa        =======\n" +
+                "=======          bbbbbbbbbbbb          =======\n" +
                 "====================================================\n\n";
 
         System.out.print(usage);

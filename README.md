@@ -1,6 +1,6 @@
 # Atlassian Agent
 
-#### Support (almost any version):
+#### Hỗ trợ (hầu hết mọi phiên bản):
 * JIRA Software
 * JIRA Core
 * JIRA Service Desk
@@ -16,55 +16,81 @@
 * Crowd
 * Crucible
 
-## 使用说明
+## Hướng dẫn sử dụng
 
-### 优势
-* 支持Atlassian家几乎所有产品，同时支持插件。
-* 支持DataCenter模式。
-* 相比较于传统的crack来说可以很容易的升级你的服务，而不用重新再次破解。
-* 提供基于java的命令行 keygen，更方便在终端环境使用。
-* 开源项目，你知道破解时都做了什么。
+### Ưu điểm
+* Hỗ trợ hầu hết tất cả các sản phẩm của Atlassian, đồng thời hỗ trợ cả các plugin đi kèm.
+* Hỗ trợ chế độ Data Center.
+* So với các phương pháp crack truyền thống, phương pháp này giúp bạn dễ dàng nâng cấp dịch vụ của mình mà không cần phải thực hiện crack lại từ đầu.
+* Cung cấp công cụ tạo khóa (keygen) dạng dòng lệnh dựa trên Java, giúp sử dụng thuận tiện hơn trong môi trường Terminal.
+* Dự án mã nguồn mở, bạn hoàn toàn kiểm soát và biết rõ những gì đang diễn ra trong quá trình kích hoạt.
 
-### 直接下载
-* 直接下载本项目release包。
+### Tải về trực tiếp
+* Tải xuống trực tiếp gói phát hành (release package) từ mục Releases của dự án này.
 
-### 自行编译
-* Clone本项目源码，pom.xml同级目录执行`mvn package`后即可进行编译。
-* *如果你不知道我在说什么，最好还是直接下载我编译好的包。*
+### Tự biên dịch
+* Clone mã nguồn của dự án này, thực hiện lệnh `mvn package` tại thư mục chứa file `pom.xml` để tiến hành biên dịch.
+* *Nếu bạn không hiểu những bước trên nói gì, tốt nhất hãy tải trực tiếp gói đã được biên dịch sẵn của tôi.*
 
-### 使用帮助
-* 如果你已经获得`atlassian-agent.jar`，可以试着执行`java -jar atlassian-agent.jar`看看输出的帮助。
-* 这里的帮助以Atlassian家的Confluence服务为例。
+### Trợ giúp sử dụng
+* Nếu bạn đã có file `atlassian-agent.jar`, hãy chạy lệnh `java -jar atlassian-agent.jar` để xem hướng dẫn trợ giúp được in ra.
+* Tài liệu trợ giúp ở đây sẽ lấy dịch vụ Confluence của Atlassian làm ví dụ.
 
-**新版本的 Atlassian 服务端（只测试了 Bitbucket）加入了一个证书哈希验证，需要根据 "atlassian-extras-decoder-v2" 支持库的位置进行修改代码：`io.zhile.crack.atlassian.agent.KeyTransformer#handleLicenseDecoder`**
+**Các phiên bản mới của dịch vụ Atlassian (chỉ mới thử nghiệm trên Bitbucket) đã thêm tính năng xác thực băm chứng chỉ (certificate hash validation), cần phải sửa đổi mã nguồn dựa trên vị trí của thư viện hỗ trợ "atlassian-extras-decoder-v2": `io.zhile.crack.atlassian.agent.KeyTransformer#handleLicenseDecoder`**
 
-### 配置Agent
-1. 将`atlassian-agent.jar`放在一个你不会随便删除的位置（你服务器上的所有Atlassian服务可共享同一个`atlassian-agent.jar`）。
-2. 设置环境变量`CATALINA_OPTS`（这其实是Tomcat的环境变量，用来指定其启动java程序时附带的参数），把`-javaagent`参数附带上。具体可以这么做：
-   * 你可以把：`export CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar ${CATALINA_OPTS}"`这样的命令放到`.bashrc`或`.bash_profile`这样的文件内。
-   * 你可以把：`export CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar ${CATALINA_OPTS}"`这样的命令放到服务安装所在`bin目录`下的`setenv.sh`或`setenv.bat（供windows使用）`中。
-   * 你还可以直接命令行执行：`CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar" /path/to/start-confluence.sh`来启动你的服务。
-   * 或者你所知的其他修改环境变量的方法，但如果你机器上有无关的Tomcat服务，则不建议修改全局`CATALINA_OPTS`环境变量。
-3. 如果你想验证是否配置成功，可以这么做：
-   * 执行类似命令：`ps aux|grep java` 找到对应的进程看看`-javaagent`参数是否正确附上。
-   * 在软件安装目录类似：`/path/to/confluence/logs/catalina.out`Tomcat日志内应该能找到：`========= agent working =========`的输出字样。
+### Cấu hình Agent (Dành cho các công cụ dùng Tomcat)
+1. Đặt file `atlassian-agent.jar` ở một vị trí an toàn mà bạn sẽ không vô tình xóa mất (tất cả các dịch vụ Atlassian trên máy chủ của bạn đều có thể dùng chung một file `atlassian-agent.jar` này).
+2. Thiết lập biến môi trường `CATALINA_OPTS` (đây thực chất là biến môi trường của Tomcat, dùng để chỉ định các tham số đi kèm khi khởi chạy chương trình Java), thêm tham số `-javaagent` vào. Cụ thể bạn có thể làm theo các cách sau:
+   * Bạn có thể thêm lệnh: `export CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar ${CATALINA_OPTS}"` vào các tệp như `.bashrc` hoặc `.bash_profile`.
+   * Bạn có thể thêm lệnh: `export CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar ${CATALINA_OPTS}"` vào tệp `setenv.sh` hoặc `setenv.bat` (dành cho Windows) nằm trong thư mục `bin` của nơi cài đặt dịch vụ.
+   * Bạn cũng có thể khởi chạy trực tiếp dịch vụ bằng dòng lệnh: `CATALINA_OPTS="-javaagent:/path/to/atlassian-agent.jar" /path/to/start-confluence.sh`.
+   * Hoặc bất kỳ phương pháp thay đổi biến môi trường nào khác mà bạn biết, nhưng nếu trên máy của bạn có các dịch vụ Tomcat không liên quan khác đang chạy, khuyến cáo không nên thay đổi biến môi trường `CATALINA_OPTS` toàn cục.
+3. Nếu bạn muốn kiểm tra xem cấu hình đã thành công chưa, bạn có thể thực hiện như sau:
+   * Chạy lệnh tương tự: `ps aux | grep java` để tìm tiến trình tương ứng và kiểm tra xem tham số `-javaagent` đã được thêm chính xác hay chưa.
+   * Trong tệp nhật ký (log) của Tomcat, ví dụ như `/path/to/confluence/logs/catalina.out`, bạn sẽ tìm thấy dòng chữ output: `========= agent working =========`.
 
-### 使用KeyGen
-* 你得确认已经配置好agent，参考上面说明。
-* 当你试着执行`java -jar /path/to/atlassian-agent.jar`时应该可以看到输出的KeyGen参数帮助。
-* 请仔细看看每个参数的作用，特别是`-p`参数的取值范围。
-* 在Atlassian服务安装时你应该能看到类似：`AAAA-BBBB-CCCC-DDDD`的server id，请留意。
-* 提供了正确的参数运行KeyGen会在终端输出计算好的激活码。
-* 将生成的激活码复制出来去激活你要使用的服务。
+### Cấu hình dành riêng cho Bitbucket
+Đối với Bitbucket, cách cấu hình sẽ khác biệt so với các dịch vụ sử dụng Tomcat thông thường. Bạn cần bổ sung cấu hình sau vào tệp `_start-webapp.sh` (nằm trong thư mục `/atlassian/bitbucket/8.1.0/bin` hoặc thư mục tương đương trên hệ thống của bạn):
 
-### 申明
-* 本项目只做个人学习研究之用，不得用于商业用途！
-* 商业使用请向[Atlassian](https://www.atlassian.com)购买正版，谢谢合作！
-* 本项目使用`GNU General Public License v3.0`开源许可！
-* 不允许说我代码写的糟糕，对我来说`PHP`才是世界上最好的语言（不服来辩）。
+```bash
+JVM_SUPPORT_RECOMMENDED_ARGS="-javaagent:/data/atlassian/shared/atlassian-agent-jar-with-dependencies.jar -Djava.protocol.handler.pkgs=org.apache.felix.framework.URLHandlersStreamHandlerFactory \
+--add-opens java.base/jdk.internal.loader=ALL-UNNAMED \
+--add-opens java.base/java.lang=ALL-UNNAMED \
+--add-opens java.base/java.io=ALL-UNNAMED \
+--add-opens java.base/java.util=ALL-UNNAMED \
+--add-opens java.base/java.util.concurrent=ALL-UNNAMED \
+--add-opens java.base/sun.nio.ch=ALL-UNNAMED \
+--add-opens java.naming/com.sun.jndi.ldap=ALL-UNNAMED \
+--add-opens java.naming/javax.naming.spi=ALL-UNNAMED \
+--add-exports java.base/sun.security.x509=ALL-UNNAMED \
+--add-exports java.base/sun.security.util=ALL-UNNAMED \
+-Dplugin.bitbucket-mesh.enabled=false"
+```
 
-### 交流
-* 给本项目发issue。
-* 欢迎你来一起完善这个项目，请发PR。
-* 你可以加入QQ群：30347511 和我实时交流。
-* 访问网站：[https://zhile.io](https://zhile.io) 给我留言。
+*Lưu ý: Cấu hình trên yêu cầu hệ thống sử dụng Java 11 trở lên (do sử dụng các tham số `--add-opens` và `--add-exports` để mở khóa các mô-đun Java).*
+
+
+### Sử dụng KeyGen
+* Đảm bảo rằng bạn đã cấu hình agent thành công theo hướng dẫn phía trên.
+* Khi bạn chạy thử lệnh `java -jar /path/to/atlassian-agent.jar`, bạn sẽ thấy hướng dẫn về các tham số của KeyGen.
+* Vui lòng đọc kỹ tác dụng của từng tham số, đặc biệt là phạm vi giá trị của tham số `-p`.
+* Trong quá trình cài đặt dịch vụ Atlassian, bạn sẽ thấy một mã Server ID có dạng như: `AAAA-BBBB-CCCC-DDDD`, hãy ghi lại mã này.
+* **Lệnh tạo key mẫu (ví dụ tạo key cho Confluence chế độ Data Center):**
+  ```bash
+  java -jar /path/to/atlassian-agent.jar -d -p conf -m test@test.com -n test -o test -s AAAA-BBBB-CCCC-DDDD
+  ```
+  *(Giải thích: `-d` chọn chế độ Data Center, `-p conf` chọn sản phẩm Confluence, `-m` email đăng ký, `-n` tên người dùng, `-o` tên tổ chức, `-s` mã Server ID của bạn)*
+* Chạy KeyGen với các tham số chính xác sẽ hiển thị mã kích hoạt đã được tính toán trong Terminal.
+* Sao chép mã kích hoạt đó và dán vào trang kích hoạt của dịch vụ bạn muốn sử dụng.
+
+### Tuyên bố miễn trừ trách nhiệm
+* Dự án này chỉ phục vụ cho mục đích học tập và nghiên cứu cá nhân, nghiêm cấm sử dụng cho mục đích thương mại!
+* Đối với mục đích thương mại, vui lòng mua bản quyền chính thức từ [Atlassian](https://www.atlassian.com), xin cảm ơn sự hợp tác của bạn!
+* Dự án này sử dụng giấy phép nguồn mở `GNU General Public License v3.0`!
+* Không được phép chê bai mã nguồn của tôi viết tệ, đối với tôi `PHP` mới là ngôn ngữ tốt nhất thế giới (không phục thì tranh luận nha).
+
+### Giao lưu & Liên hệ
+* Mở một issue mới trong dự án này.
+* Chào mừng bạn cùng tham gia đóng góp và hoàn thiện dự án này, vui lòng gửi Pull Request (PR).
+* Bạn có thể tham gia nhóm QQ: 30347511 để giao lưu trực tuyến với tôi.
+* Truy cập trang web: [https://zhile.io](https://zhile.io) để lại lời nhắn cho tôi.
